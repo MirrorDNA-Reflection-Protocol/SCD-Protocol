@@ -12,9 +12,17 @@ Deterministic, vendor-independent state management for AI agents. Relocates agen
 
 Structured Contextual Distillation (SCD) is a state protocol for AI agents. It provides deterministic checksums, cross-vendor continuity, drift detection, and a full audit trail over every state transition.
 
-Current approaches to agent memory -- RAG, conversation history, vendor-specific memory APIs -- each fail to provide what autonomous agents require: deterministic, verifiable, portable state that persists across sessions and across vendors. SCD solves this by treating agent state as a first-class filesystem artifact rather than an opaque model internal.
+Try the [handoff example](examples/cross_vendor_handoff.py). It creates one state object, exports its records and loads them into another. The vendor names illustrate roles. The example runs locally without calling those services.
 
-**Production status:** Running continuously in the [MirrorDNA](https://github.com/MirrorDNA-Reflection-Protocol/MirrorBrain) sovereign AI stack since January 2026.
+For the event history behind a correction, see [MirrorDNA](https://github.com/MirrorDNA-Reflection-Protocol/MirrorDNA#try-a-restart). To see what happens when a saved record changes, [run the one-digit test](https://github.com/MirrorDNA-Reflection-Protocol/activemirror-journey#the-one-digit-test).
+
+From the root of this checkout on macOS or Linux, run the example against the local source with Python 3.
+
+```sh
+PYTHONPATH=. python3 examples/cross_vendor_handoff.py
+```
+
+The first object exports turn 1. The second imports turn 1 and adds a results section on turn 2.
 
 ## Design Principles
 
@@ -23,7 +31,7 @@ Current approaches to agent memory -- RAG, conversation history, vendor-specific
 - **Deterministic** -- Turn-based versioning with monotonically increasing counters; same inputs produce same outputs
 - **Governed** -- Constitutional locks protect invariants that cannot be overridden by prompt-level instructions
 - **Vendor-independent** -- State files port between Claude, Gemini, GPT, Ollama, and any other LLM
-- **Tamper-evident** -- SHA-256 integrity chains make any unauthorized modification immediately detectable
+- **Tamper-evident** -- Compare state against a trusted checksum to detect changes
 
 ## Installation
 
